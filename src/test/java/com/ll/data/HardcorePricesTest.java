@@ -21,6 +21,12 @@ void prefersHighThenLow() {
 }
 
 @Test
+void readsListAndUnwrappedLayouts() {
+    assertEquals(5L, HardcorePrices.parse(json("{\"data\":[{\"id\":4151,\"high\":5,\"low\":4}]}")).get(4151));
+    assertEquals(7L, HardcorePrices.parse(json("{\"4151\":{\"high\":null,\"low\":7}}")).get(4151));
+}
+
+@Test
 void badBodyIsEmpty() {
     assertTrue(HardcorePrices.parse(null).isEmpty());
     assertTrue(HardcorePrices.parse(json("{\"error\":\"nope\"}")).isEmpty());
