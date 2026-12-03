@@ -39,8 +39,13 @@ static {
     if (RULES.spellLevels.isEmpty() || RULES.slayerContains.isEmpty() || RULES.slayerStartsWith.isEmpty() || RULES.questRules.isEmpty()) throw new IllegalStateException("Empty table in " + NAME_RULES_RESOURCE);
 }
 
-public Tables load() {
-    List<Gear> gear = priceChargedTwins(loadGear());
+public Tables load() { return load(Map.of()); }
+
+// livePrices (item id -> gp) replaces the bundled price of every listed
+// tradeable item before anything derives from it, so the charged-twin and
+// component rules price off the same numbers. Empty = the bundled prices.
+public Tables load(Map<Integer, Long> livePrices) {
+    List<Gear> gear = priceChargedTwins(loadGear(livePrices));
     priceComponents(gear);
     List<Mob> monsters = normalizeQuestVersions(loadMonsters());
     List<Spell> spells = loadSpells();
@@ -132,8 +137,14 @@ static class GearRow {
     Map<String, Integer> offensive, defensive, bonuses;
 }
 
-List<Gear> loadGear() {
+List<Gear> loadGear() { return loadGear(Map.of()); }
+
+List<Gear> loadGear(Map<Integer, Long> livePrices) {
     GearRow[] rows = read(GEAR_RESOURCE, GearRow[].class);
+    for (GearRow row : rows) {
+        Long live = row.tradeable ? livePrices.get(row.id) : null;
+        if (live != null && live > 0) row.estimatedPrice = live;
+    }
     Map<Integer, Map<String, Integer>> sr = loadSkillRequirements();
     List<Gear> result = new ArrayList<>(rows.length);
     for (GearRow row : rows) {

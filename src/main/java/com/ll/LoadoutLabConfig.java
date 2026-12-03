@@ -117,6 +117,23 @@ enum AssumeDefault {
     description = "Detect folds a thrall in where it benefits; None starts off.", section = defaults, position = 9 )
 default AssumeDefault defaultThralls() { return AssumeDefault.DETECT; }
 
+// Which Grand Exchange the upgrade budget and risk prices come from.
+enum PriceSource {
+    MAIN_GAME("Main game"), HARDCORE("Hardcore worlds");
+
+    final String label;
+    PriceSource(String label) { this.label = label; }
+    @Override public String toString() { return label; }
+}
+
+@ConfigItem(
+    keyName = "priceSource", name = "Prices from",
+    description = "Main game: the prices bundled with the plugin. Hardcore worlds: live prices"
+        + " from the OSRS Wiki's Hardcore feed, fetched when the plugin starts. Items with no"
+        + " Hardcore price keep their main-game price. Turn the plugin off and on to apply.",
+    section = defaults, position = 13 )
+default PriceSource priceSource() { return PriceSource.MAIN_GAME; }
+
 @ConfigItem(
     keyName = "slayerTaskBracelet", name = "Slayer task bracelet",
     description = "Worn by every slayer-task set unless the mob pins its own hands slot.", section = defaults,

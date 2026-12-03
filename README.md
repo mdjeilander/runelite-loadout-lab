@@ -81,7 +81,9 @@ Rune Nexus Group's short shows the plugin in use:
   the mob line; removing an item's sim also unpins it.
 - **Simulated items and upgrade budgets**: consider unowned gear ("what if I
   had a tbow?") or let a gp budget suggest buyable upgrades - quest
-  rewards join free with their source quest named.
+  rewards join free with their source quest named. Budgets use main-game
+  GE prices by default; set "Prices from" to Hardcore worlds to price them
+  off the Hardcore world Grand Exchange instead.
 - **Bank tools**: "Show in bank" outlines the set's items; "Filter bank"
   shows only them (uses the core Bank Tags plugin) with the trip kit -
   food, potions, runes, and a dwarf multicannon when you choose to bring one.

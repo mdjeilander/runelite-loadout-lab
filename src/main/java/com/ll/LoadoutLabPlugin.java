@@ -304,7 +304,9 @@ protected void startUp() {
         try {
             stashUnits = Stash.load();
         } catch (RuntimeException ex) { log.warn(text("stash.unit"), ex); }
-        Tables loaded = new DataService().load();
+        Map<Integer, Long> livePrices = config.priceSource() == LoadoutLabConfig.PriceSource.HARDCORE
+            ? HardcorePrices.fetch(okHttpClient, gson) : Map.of();
+        Tables loaded = new DataService().load(livePrices);
         Set<Integer> degradable = Degradable.ids(loaded);
         invokeLater(() -> {
             data = loaded;
